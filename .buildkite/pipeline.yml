@@ -11,8 +11,7 @@ steps:
     command:
       - scripts/create_build_images.sh
       - scripts/build_nodejs.sh
-      # TEMP: uploads disabled for test builds
-      # - scripts/upload_nodejs_artifacts.sh
+      - scripts/upload_nodejs_artifacts.sh
     env:
       TARGET_ARCH: amd64
       TARGET_VARIANT: "glibc-217"
@@ -29,8 +28,7 @@ steps:
     command:
       - scripts/create_build_images.sh
       - scripts/build_nodejs.sh
-      # TEMP: uploads disabled for test builds
-      # - scripts/upload_nodejs_artifacts.sh
+      - scripts/upload_nodejs_artifacts.sh
     env:
       TARGET_ARCH: arm64
       TARGET_VARIANT: "glibc-217"
@@ -47,8 +45,7 @@ steps:
     command:
       - scripts/create_build_images.sh
       - scripts/build_nodejs.sh
-      # TEMP: uploads disabled for test builds
-      # - scripts/upload_nodejs_artifacts.sh
+      - scripts/upload_nodejs_artifacts.sh
     env:
       TARGET_ARCH: amd64
       TARGET_VARIANT: "pointer-compression"
@@ -65,8 +62,7 @@ steps:
     command:
       - scripts/create_build_images.sh
       - scripts/build_nodejs.sh
-      # TEMP: uploads disabled for test builds
-      # - scripts/upload_nodejs_artifacts.sh
+      - scripts/upload_nodejs_artifacts.sh
     env:
       TARGET_ARCH: arm64
       TARGET_VARIANT: "pointer-compression"
@@ -78,27 +74,26 @@ steps:
       diskSizeGb: 125
     timeout_in_minutes: 180
 
-  # TEMP: SHASUMS steps disabled for test builds (they upload to the production bucket)
-  # - wait
-#
-  # - label: Fix SHASUMS256.txt with newly built files' hashes with glibc 2.17
-  #   if: build.env('SKIP_GLIBC_217') == null
-  #   command:
-  #     - scripts/replace_sha_hashes.sh
-  #   env:
-  #     TARGET_VARIANT: "glibc-217"
-  #   agents:
-  #     image: family/kibana-ubuntu-2404
-  #     provider: gcp
-  #     machineType: n2-standard-2
-#
-  # - label: Fix SHASUMS256.txt with newly built files' hashes with pointer compression
-  #   if: build.env('SKIP_POINTER_COMPRESSION') == null
-  #   command:
-  #     - scripts/replace_sha_hashes.sh
-  #   env:
-  #     TARGET_VARIANT: "pointer-compression"
-  #   agents:
-  #     image: family/kibana-ubuntu-2404
-  #     provider: gcp
-  #     machineType: n2-standard-2
+  - wait
+
+  - label: Fix SHASUMS256.txt with newly built files' hashes with glibc 2.17
+    if: build.env('SKIP_GLIBC_217') == null
+    command:
+      - scripts/replace_sha_hashes.sh
+    env:
+      TARGET_VARIANT: "glibc-217"
+    agents:
+      image: family/kibana-ubuntu-2404
+      provider: gcp
+      machineType: n2-standard-2
+
+  - label: Fix SHASUMS256.txt with newly built files' hashes with pointer compression
+    if: build.env('SKIP_POINTER_COMPRESSION') == null
+    command:
+      - scripts/replace_sha_hashes.sh
+    env:
+      TARGET_VARIANT: "pointer-compression"
+    agents:
+      image: family/kibana-ubuntu-2404
+      provider: gcp
+      machineType: n2-standard-2
