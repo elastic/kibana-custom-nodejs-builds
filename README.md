@@ -19,7 +19,7 @@ OVERRIDE_TARGET_VERSION=18.17.0
 If there are native modules going into production along with Kibana, each of them should be built custom along the builds we provide on this repo both for `glic-217` and `pointer-compression` modes.
 
 ### What happens after?
-You should see the job starting up two tasks in parallel. Those are the (glibc-217 + pointerc compression) builds per platform. The arm64 cross-compilation takes a while, but once they're done, we also create a `SHASUMS256.txt` based on the original version's hashes, but updating the entries for our custom-built versions.
+You should see the job starting up two tasks in parallel. Those are the (glibc-217 + pointerc compression) builds per platform. Each architecture is compiled natively (the arm64 builds run on an arm64 agent, rather than cross-compiling under emulation). Once they're done, we also create a `SHASUMS256.txt` based on the original version's hashes, but updating the entries for our custom-built versions.
 
 All the artifacts will be uploaded to this bucket: [kibana-custom-node-artifacts](https://console.cloud.google.com/storage/browser/kibana-custom-node-artifacts;tab=objects?forceOnBucketsSortingFiltering=true&project=elastic-kibana-184716&supportedpurview=project&prefix=&forceOnObjectsSortingFiltering=false&pageState=(%22StorageObjectListTable%22:(%22f%22:%22%255B%255D%22)))
 
@@ -32,7 +32,7 @@ All the artifacts will be uploaded to this bucket: [kibana-custom-node-artifacts
 You can run most scripts locally on Mac/Linux. You'll need a few of the build/infra tools:
  - Docker
  - node.js
- - gsutil (`brew install google-cloud-sdk`)
+ - gcloud (`brew install google-cloud-sdk`)
 
 Export some env variables required for the builds
 ```sh
