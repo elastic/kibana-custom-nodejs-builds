@@ -16,7 +16,7 @@ activate_service_account
 echo "--- Downloading node.js $TARGET_VERSION glibc-217 artifacts"
 mkdir -p $ARTIFACT_DIST_DIR
 
-gsutil cp -r gs://$BUCKET_NAME/$ARTIFACT_BASE_PATH/* "$ARTIFACT_DIST_DIR/"
+gcloud storage cp -r gs://$BUCKET_NAME/$ARTIFACT_BASE_PATH/* "$ARTIFACT_DIST_DIR/"
 
 echo "--- Downloading SHASUMS256.txt"
 retry 5 10 curl -fsSLO $SHASUMS_LOCATION
@@ -31,5 +31,5 @@ if [[ "${DRY_RUN:-}" == "1" || "${DRY_RUN:-}" == "true" ]]; then
   cat "$ARTIFACT_DIST_DIR/SHASUMS256.txt"
   exit 0
 else
-  gsutil cp -r "$ARTIFACT_DIST_DIR/SHASUMS256.txt" gs://$BUCKET_NAME/$ARTIFACT_BASE_PATH/
+  gcloud storage cp -r "$ARTIFACT_DIST_DIR/SHASUMS256.txt" gs://$BUCKET_NAME/$ARTIFACT_BASE_PATH/
 fi

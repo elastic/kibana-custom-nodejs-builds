@@ -18,7 +18,7 @@ steps:
     agents:
       image: family/kibana-ubuntu-2404
       provider: gcp
-      machineType: c4-standard-4
+      machineType: c4-standard-32
       diskType: 'hyperdisk-balanced'
       diskSizeGb: 125
     timeout_in_minutes: 240
@@ -33,12 +33,12 @@ steps:
       TARGET_ARCH: arm64
       TARGET_VARIANT: "glibc-217"
     agents:
-      image: family/kibana-ubuntu-2404
+      image: family/kibana-minimal-ubuntu-2604-aarch64
       provider: gcp
-      machineType: c4-standard-16
+      machineType: c4a-standard-32
       diskType: 'hyperdisk-balanced'
       diskSizeGb: 125
-    timeout_in_minutes: 720
+    timeout_in_minutes: 240
 
   - label: Build custom node.js artifacts with pointer compression for x64
     if: build.env('SKIP_POINTER_COMPRESSION') == null
@@ -52,7 +52,7 @@ steps:
     agents:
       image: family/kibana-ubuntu-2404
       provider: gcp
-      machineType: c4-standard-4
+      machineType: c4-standard-32
       diskType: 'hyperdisk-balanced'
       diskSizeGb: 125
     timeout_in_minutes: 180
@@ -67,12 +67,12 @@ steps:
       TARGET_ARCH: arm64
       TARGET_VARIANT: "pointer-compression"
     agents:
-      image: family/kibana-ubuntu-2404
+      image: family/kibana-minimal-ubuntu-2604-aarch64
       provider: gcp
-      machineType: c4-standard-16
+      machineType: c4a-standard-32
       diskType: 'hyperdisk-balanced'
       diskSizeGb: 125
-    timeout_in_minutes: 360
+    timeout_in_minutes: 180
 
   - wait
 
